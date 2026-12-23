@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <defs>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="540" rx="18" fill="#0d1117"/>
+  <rect x="1.5" y="1.5" width="1197" height="537" rx="17" fill="none" stroke="#30363d" stroke-width="2"/>
+
+  <text x="600" y="46" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Full Cloud Vibe Coding Ecosystem ($0 Servers + 0 Manual Code)</text>
+  <text x="600" y="70" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#94a3b8">Build and ship both Mobile Apps and Live Websites from a single AI chat</text>
+
+  <!-- Node 1 -->
+  <rect x="40" y="205" width="180" height="130" rx="14" fill="#161b22" stroke="#10b981" stroke-width="2"/>
+  <text x="130" y="236" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#34d399">CONTROL CENTER</text>
+  <text x="130" y="264" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">You (Phone / Web)</text>
+  <text x="130" y="292" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#94a3b8">Share ideas, guide AI,</text>
+  <text x="130" y="311" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#94a3b8">and test live builds</text>
+
+  <line x1="220" y1="270" x2="262" y2="270" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+  <!-- Node 2 -->
+  <rect x="270" y="195" width="210" height="150" rx="14" fill="#161b22" stroke="#fb923c" stroke-width="2"/>
+  <text x="375" y="224" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#fb923c">CLOUD BRIDGE (24/7)</text>
+  <text x="375" y="252" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">AI + Remote MCP</text>
+  <text x="375" y="276" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#fdba74">(Cloudflare Workers)</text>
+  <text x="375" y="302" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">Works without a PC;</text>
+  <text x="375" y="320" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">reads &amp; writes plain UTF-8</text>
+
+  <line x1="480" y1="270" x2="522" y2="270" stroke="#fb923c" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+
+  <!-- Node 3 -->
+  <rect x="530" y="205" width="175" height="130" rx="14" fill="#161b22" stroke="#38bdf8" stroke-width="2"/>
+  <text x="617" y="236" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#38bdf8">CENTRAL HUB</text>
+  <text x="617" y="264" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">GitHub Repos</text>
+  <text x="617" y="292" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#94a3b8">• Mobile App Repo</text>
+  <text x="617" y="311" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#94a3b8">• Website Repo</text>
+
+  <path d="M 705 240 C 745 240, 745 160, 782 160" fill="none" stroke="#c084fc" stroke-width="2.5" marker-end="url(#arrPurple)"/>
+  <path d="M 705 300 C 745 300, 745 385, 782 385" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+  <!-- Branch A -->
+  <rect x="790" y="100" width="180" height="120" rx="14" fill="#161b22" stroke="#c084fc" stroke-width="2"/>
+  <text x="880" y="128" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#c084fc">MOBILE FACTORY</text>
+  <text x="880" y="154" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">GitHub Actions</text>
+  <text x="880" y="180" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">Compiles Flutter in the</text>
+  <text x="880" y="198" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">cloud (.apk output)</text>
+
+  <line x1="970" y1="160" x2="1002" y2="160" stroke="#c084fc" stroke-width="2.5" marker-end="url(#arrPurple)"/>
+
+  <rect x="1010" y="100" width="155" height="120" rx="14" fill="#1a1228" stroke="#c084fc" stroke-width="2"/>
+  <text x="1087" y="128" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#e9d5ff">FREE APK CDN</text>
+  <text x="1087" y="154" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">GitHub Releases</text>
+  <text x="1087" y="180" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#cbd5e1">One-tap direct APK</text>
+  <text x="1087" y="198" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#cbd5e1">download link (2GB/file)</text>
+
+  <!-- Branch B -->
+  <rect x="790" y="325" width="180" height="120" rx="14" fill="#161b22" stroke="#38bdf8" stroke-width="2"/>
+  <text x="880" y="353" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#38bdf8">WEB FACTORY</text>
+  <text x="880" y="379" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Cloudflare Pages</text>
+  <text x="880" y="405" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">Auto-builds &amp; deploys</text>
+  <text x="880" y="423" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">Astro / React / HTML</text>
+
+  <line x1="970" y1="385" x2="1002" y2="385" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+  <rect x="1010" y="325" width="155" height="120" rx="14" fill="#0c2233" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1087" y="353" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#7dd3fc">UNLIMITED BANDWIDTH</text>
+  <text x="1087" y="379" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Live Website</text>
+  <text x="1087" y="405" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#cbd5e1">Custom domain + SSL</text>
+  <text x="1087" y="423" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#cbd5e1">Fast global edge</text>
+
+  <line x1="1087" y1="220" x2="1087" y2="318" stroke="#34d399" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrGreen)"/>
+  <rect x="995" y="254" width="184" height="32" rx="10" fill="#06281e" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1087" y="274" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#6ee7b7">"Download" → Latest APK</text>
+
+  <rect x="180" y="478" width="840" height="38" rx="19" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="600" y="502" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" fill="#cbd5e1">Monthly server cost for the entire stack: <tspan fill="#34d399" font-weight="700">$0</tspan> (Optional annual custom domain only)</text>
+</svg>
