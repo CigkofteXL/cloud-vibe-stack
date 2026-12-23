@@ -12,8 +12,8 @@ Haklı olarak şunu sorabilirsin: *"Hazır web mağazalarında (örneğin Gemini
 
 Gerçek kullanım deneyiminde bu yola geçmemizin çok net sebepleri var:
 
-1. **Hazır Mağaza MCP'lerindeki Sorunlar:** Gemini'nin web mağazasındaki hazır GitHub MCP'si zaman zaman dosya güncellerken SHA çakışmaları, eksik/hantal araç yanıtları, bağlantı kopmaları veya yetki/kısıtlama problemleri çıkarabiliyor. Uzun bir projeyi sıfırdan kurarken yarı yolda takılmak tüm akışı bozuyor.
-2. **Çok Daha Özgür ve Esnek:** Kendi Worker'ını yazdığında kuralları sen belirlersin. Örneğin `create_or_update_file` aracında dosya SHA'sını arka planda otomatik çektirirsin, AI her seferinde SHA aramakla uğraşmaz ve hata oranı ciddi şekilde düşer.
+1. **Hazır Mağaza MCP'lerindeki Sorunlar:** Gemini'nin web mağazasındaki hazır GitHub MCP'si zaman zaman dosya güncellerken sürüm çakışmaları, eksik/hantal araç yanıtları, bağlantı kopmaları veya yetki/kısıtlama problemleri çıkarabiliyor. Uzun bir projeyi sıfırdan kurarken yarı yolda takılmak tüm akışı bozuyor.
+2. **Düz Metin Rahatlığı, Sıfır Teknik Angarya:** Kendi Worker'ını yazdığında yapay zeka her şeyi doğrudan **düz metin (UTF-8)** olarak okuyup yazar. GitHub API'sinin arka planda zorunlu tuttuğu Base64 dönüşümü ve mevcut dosya sürüm kimliği (SHA) gibi teknik işleri Worker otomatik halleder; AI bunlarla uğraşmadığı için hata oranı ciddi şekilde düşer.
 3. **Sadece İhtiyacın Olan Araçlar:** Hazır MCP'ler onlarca gereksiz araç tanımıyla AI'ın bağlamını (context) şişirebilir. Kendi MCP'nde sadece gerçekten kullandığın 7-8 temiz aracı tutarsın; yapay zeka hem daha hızlı hem daha akıllı çalışır.
 4. **Tam Kontrol ve Güvenlik:** Hangi repolara veya işlemlere izin verileceğini, hangi özel araçların ekleneceğini doğrudan kendi kodundan yönetirsin.
 
