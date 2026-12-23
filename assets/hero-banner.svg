@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04120e"/>
+      <stop offset="50%" stop-color="#071f18"/>
+      <stop offset="100%" stop-color="#0b1520"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect x="2" y="2" width="1196" height="316" rx="18" fill="none" stroke="#10b981" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Decorative grid dots -->
+  <circle cx="1060" cy="70" r="90" fill="#10b981" fill-opacity="0.06"/>
+  <circle cx="1110" cy="240" r="120" fill="#38bdf8" fill-opacity="0.05"/>
+
+  <!-- Pill badge -->
+  <rect x="64" y="48" width="330" height="34" rx="17" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="229" y="70" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#34d399" letter-spacing="0.5">AI + GITHUB MCP + GITHUB ACTIONS</text>
+
+  <!-- Main Title -->
+  <text x="64" y="148" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="48" font-weight="800" fill="#f8fafc">Sıfır Kod ile Mobil Vibe Coding</text>
+  <rect x="64" y="166" width="220" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Subtitle -->
+  <text x="64" y="212" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" fill="#cbd5e1">Hiç kod yazmadan, Android Studio kurmadan, sadece Yapay Zeka ve GitHub MCP</text>
+  <text x="64" y="242" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" fill="#cbd5e1">kullanarak kendi mobil uygulamanı üret ve telefonuna kur.</text>
+
+  <!-- Bottom tags -->
+  <rect x="64" y="268" width="150" height="28" rx="8" fill="#1e293b"/>
+  <text x="139" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">0 Satır Kod</text>
+
+  <rect x="228" y="268" width="180" height="28" rx="8" fill="#1e293b"/>
+  <text x="318" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">Bulutta APK Derleme</text>
+
+  <rect x="422" y="268" width="190" height="28" rx="8" fill="#1e293b"/>
+  <text x="517" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">Adım Adım Türkçe Rehber</text>
+</svg>
