@@ -1,31 +1,33 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="Sıfır Kod Bulut Vibe Coding Ekosistemi" width="100%" />
+  <img src="assets/hero-banner.svg" alt="Cloud Vibe Stack — Sıfır Kod Bulut Ekosistemi Rehberi" width="100%" />
 </p>
 
-> **Hiç kod yazmadan, bilgisayar başında saatlerce kurulumla uğraşmadan ve sunucu kiralamadan**; sadece Yapay Zeka (AI), **Cloudflare Workers (Remote MCP)**, **GitHub Actions** ve **Cloudflare Pages** birleşimiyle kendi **mobil uygulamanı + web siteni** baştan sona inşa edip canlıya alabilirsin.
+> **Hiç kod yazmadan, bilgisayar başında saatlerce kurulumla uğraşmadan ve sunucu kiralamadan**; sadece Yapay Zeka (AI), **kendi Cloudflare Workers Remote MCP sunucun**, **GitHub Actions** ve **Cloudflare Pages** birleşimiyle kendi **mobil uygulamanı + web siteni** baştan sona inşa edip canlıya alabilirsin.
 
-Bu rehber; bir nevi **7/24 online Claude Code** ve **bulut vibe coding ekosistemi** mantığıyla, 0 satır kod yazarak hem Android uygulaması (`.apk`) hem de tanıtım/ürün web sitesi geliştirme, derleme ve **0 TL sunucu maliyetiyle** hostlama sürecini adım adım anlatır.
+**Cloud Vibe Stack**; bir nevi **7/24 online Claude Code** ve **bulut vibe coding ekosistemi** mantığıyla, 0 satır kod yazarak hem Android uygulaması (`.apk`) hem de tanıtım/ürün web sitesi geliştirme, derleme ve **0 TL sunucu maliyetiyle** hostlama sürecini adım adım anlatan eksiksiz bir Türkçe rehber ve başlangıç kitidir.
 
 ---
 
-## 📚 Rehber İçeriği
+## 📚 Rehber İçeriği ve Başlangıç Kiti
 
 * [Neden Bu Rehberi Hazırladım?](#-neden-bu-rehberi-hazırladım)
+* [Neden Hazır Mağaza MCP'si Değil de Kendi MCP'miz?](#-neden-hazır-mağaza-mcpsi-değil-de-kendi-mcpmiz)
 * [Tam Bulut Ekosistemi Nasıl Çalışıyor?](#-tam-bulut-ekosistemi-nasıl-çalışıyor)
-* [Neler Gerekiyor?](#-neler-gerekiyor)
-* [Adım 1: GitHub Hesabı ve Token (PAT) Alma](#adım-1-github-hesabı-ve-personal-access-token-pat-alma)
-* [Adım 2: GitHub MCP'yi Cloudflare Workers'a Yükleme (7/24 Online)](#adım-2-github-mcpyi-cloudflare-workersa-yükleme-724-online)
-* [Adım 3: İlk Uygulamayı veya Web Sitesini Başlatma](#adım-3-ilk-uygulamayı-veya-web-sitesini-başlatma)
-* [Adım 4: Bilgisayarsız APK Derleme (GitHub Actions + Releases)](#adım-4-bilgisayarsız-apk-derleme-github-actions--releases)
-* [Adım 5: Sıfır Maliyetle Web Sitesi Derleme ve Hostlama (Cloudflare Pages)](#adım-5-sıfır-maliyetle-web-sitesi-derleme-ve-hostlama-cloudflare-pages)
-* [Adım 6: Güvenli Geliştirme (Branch ve Pull Request)](#adım-6-güvenli-geliştirme-branch-ve-pull-request)
+* [Canlı Kanıt: Bu Ekosistemle Üretilen Gerçek Projeler](#-canlı-kanıt-bu-ekosistemle-üretilen-gerçek-projeler)
+* [Adım Adım Kurulum](#-adım-adım-ekosistem-kurulumu)
 * [Altın İpuçları](#-altın-ipuçları-bunu-bilmeyen-yarı-yolda-kalır)
-* **Detaylı Alt Rehberler ve Şablonlar:**
-  * ☁️ [Cloudflare Workers Remote MCP Kurulum Rehberi (`docs/cloudflare-mcp-kurulumu.md`)](docs/cloudflare-mcp-kurulumu.md)
-  * 🌐 [Tam Ekosistem Kurulumu ve 0 TL Hosting Taktikleri (`docs/ekosistem-ve-hosting-taktikleri.md`)](docs/ekosistem-ve-hosting-taktikleri.md)
-  * 📄 [Hazır Android APK Derleme Dosyası (`templates/build-apk.yml`)](templates/build-apk.yml)
-  * 💬 [Kopyala-Yapıştır Prompt Kütüphanesi (`docs/prompt-kutuphanesi.md`)](docs/prompt-kutuphanesi.md)
-  * 🛠️ [Sorun Giderme ve Hata Çözümleri (`docs/sorun-giderme.md`)](docs/sorun-giderme.md)
+
+### 📦 Hazır Şablonlar (Kopyala & Çalıştır)
+* ☁️ **[Hazır Cloudflare Workers Remote GitHub MCP Şablonu (`templates/cloudflare-mcp-worker/`)](templates/cloudflare-mcp-worker/README.md)** — Sıfır bağımlılıkla 5 dakikada kendi 7/24 MCP sunucunu kur.
+* 🤖 **[Hazır Android APK Derleme Dosyası (`templates/build-apk.yml`)](templates/build-apk.yml)** — Flutter kodunu bulutta derleyip direkt Releases sayfasına APK olarak yükler.
+
+### 📖 Detaylı Alt Rehberler
+* ☁️ **[Cloudflare Workers Remote MCP Kurulumu ve Kendi Farklı MCP'lerini Yazma (`docs/cloudflare-mcp-kurulumu.md`)](docs/cloudflare-mcp-kurulumu.md)**
+* 🌐 **[Tam Ekosistem Kurulumu ve 0 TL Hosting Taktikleri (`docs/ekosistem-ve-hosting-taktikleri.md`)](docs/ekosistem-ve-hosting-taktikleri.md)**
+* 🔐 **[Android Sabit İmza (Keystore) Rehberi (`docs/android-keystore-rehberi.md`)](docs/android-keystore-rehberi.md)** — Güncellemede uygulama verilerin silinmesin.
+* 🧠 **[Proje Hafızası (`MIMARI.md`) Taktiği (`docs/proje-hafizasi-takigi.md`)](docs/proje-hafizasi-takigi.md)** — AI unutmasın ve döngüye girmesin.
+* 💬 **[Kopyala-Yapıştır Prompt Kütüphanesi (`docs/prompt-kutuphanesi.md`)](docs/prompt-kutuphanesi.md)**
+* 🛠️ **[Sorun Giderme ve Hata Çözümleri (`docs/sorun-giderme.md`)](docs/sorun-giderme.md)**
 
 ---
 
@@ -33,9 +35,19 @@ Bu rehber; bir nevi **7/24 online Claude Code** ve **bulut vibe coding ekosistem
 
 Eskiden aklında bir ürün fikri olduğunda önünde dev duvarlar vardı: güçlü bir bilgisayar, gigabaytlarca Android Studio kurulumu, pahalı sunucu/hosting faturaları, aylarca süren kodlama dersleri ve bitmeyen derleme hataları.
 
-Bugün ise doğru bulut mimarisiyle **0 satır kod yazarak** çalışan, günlük hayatta gerçekten kullanabileceğin mobil uygulamalar ve bunların modern web sitelerini tek başına üretmek mümkün. *(Bu yöntemle geliştirilip aktif olarak kullanılan gerçek bir örnek için profilimdeki `CigkofteXL/get-the-discipline` reposuna göz atabilirsin.)*
+Bugün ise doğru bulut mimarisiyle **0 satır kod yazarak** çalışan, günlük hayatta gerçekten kullanabileceğin mobil uygulamalar ve bunların modern web sitelerini tek başına üretmek mümkün. Bu teknoloji birkaç yıl önce elimizde olsaydı boş vakitlerimizde neler üretebileceğimizi bir düşünün. Aklında uygulama ya da site fikri olan ama nereden başlayacağını bilmeyen, Türkçe ve net bir yol haritası arayan herkes faydalanabilsin diye tüm ekosistemi tek bir yerde topladım.
 
-Bu teknoloji birkaç yıl önce elimizde olsaydı boş vakitlerimizde neler üretebileceğimizi bir düşünün. Aklında uygulama ya da site fikri olan ama nereden başlayacağını bilmeyen, Türkçe ve net bir yol haritası arayan herkes faydalanabilsin diye tüm ekosistemi tek bir yerde topladım.
+---
+
+## 🔓 Neden Hazır Mağaza MCP'si Değil de Kendi MCP'miz?
+
+*"Gemini'nin web mağazasında zaten hazır GitHub MCP var, neden kendi Cloudflare Worker MCP'mizi kuruyoruz?"* diye sorabilirsin. Bu yola geçmemizin çok somut sebepleri var:
+
+* **Mağazadaki Hazır GitHub MCP'nin Sorunları:** Gemini'nin web mağazasındaki hazır GitHub MCP'si pratikte dosya güncellerken SHA çakışmaları, kısıtlı veya hantal araç yanıtları ve beklenmedik bağlantı/yetki hataları çıkarabiliyor. Uzun bir projeyi sıfırdan kurarken yarı yolda takılmak bütün ritmi bozuyor.
+* **Bizim Yöntemimiz Çok Daha Özgür:** Kendi Cloudflare Worker MCP'ni kurduğunda kontrol tamamen sende olur. Dosya güncellerken SHA'yı arka planda otomatik çektirirsin, AI'ın kafasını karıştıran gereksiz 40 araç yerine sadece kullandığın 7-8 temiz aracı koyarsın; hem daha hızlı hem daha kararlı çalışır.
+* **Sadece GitHub ile Sınırlı Değilsin:** Bu mantığı bir kez kavradığında kendi ihtiyacına göre **bambaşka MCP'ler** de oluşturabilirsin — Discord/Telegram duyuru botu MCP'si, kendi özel API'n için MCP, Cloudflare KV/D1 bulut not defteri MCP'si veya kendi siteni yöneten özel araçlar gibi.
+
+> 👉 5 dakikada kendi Remote MCP'ni ayağa kaldırmak için: **[Cloudflare MCP Kurulumu](docs/cloudflare-mcp-kurulumu.md)** ve **[Hazır Worker Şablonu](templates/cloudflare-mcp-worker/README.md)**
 
 ---
 
@@ -53,98 +65,53 @@ Sadece tek bir uygulama değil; **uygulama + web sitesi + otomatik indirme dağ�
 | :--- | :--- | :--- |
 | **Sen (Telefon / Tarayıcı)** | Yönetmen / Ürün Sahibi — ne istediğini tarif eder, test edersin | Ücretsiz |
 | **Yapay Zeka (AI)** | Yazılımcı — dosyaları okur, kodu yazar, hataları çözer | Kullandığın AI planına göre |
-| **Cloudflare Workers (Remote MCP)** | 7/24 çalışan bulut köprüsü — PC açık olmasa bile AI'ı GitHub'a bağlar | **0 TL** (Günlük 100 bin istek ücretsiz) |
+| **Cloudflare Workers (Remote MCP)** | 7/24 çalışan özgür bulut köprüsü — PC kapalıyken bile AI'ı GitHub'a ve diğer API'lere bağlar | **0 TL** (Günlük 100 bin istek ücretsiz) |
 | **GitHub Repos** | Merkez kod deposu — hem mobil uygulama hem web sitesi burada durur | **0 TL** (Sınırsız private/public repo) |
 | **GitHub Actions + Releases** | Mobil fabrika — Flutter kodunu APK'ya çevirir ve dosya başı 2 GB'a kadar ücretsiz dağıtır | **0 TL** |
 | **Cloudflare Pages** | Web fabrikası & Hosting — Astro/React/HTML siteni otomatik derler, sınırsız trafikle yayar | **0 TL** (Sadece istersen yıllık domain ücreti) |
 
 ---
 
-## ✅ Neler Gerekiyor?
+## 🏆 Canlı Kanıt: Bu Ekosistemle Üretilen Gerçek Projeler
 
-* Bir **GitHub** hesabı (Ücretsiz)
-* Bir **Cloudflare** hesabı (Ücretsiz — Workers, Pages ve DNS için)
-* MCP destekleyen bir **Yapay Zeka istemcisi**
-* Test etmek için bir **Android telefon** (web siteleri için sadece tarayıcı yeter)
+Bu rehber teorik bir anlatım değil; doğrudan günlük hayatta kullanılan gerçek ürünlerin arkasındaki iş akışıdır:
+
+* **Mobil Uygulama (`CigkofteXL/get-the-discipline`):** Sıfır satır manuel kodlama ile, tamamen AI + GitHub MCP + GitHub Actions kullanılarak geliştirilen, sabit Keystore ile imzalanıp Releases üzerinden dağıtılan açık kaynaklı Flutter Android uygulaması.
+* **Web Sitesi (`CigkofteXL/haduva.tr`):** Aynı AI + GitHub MCP düzeniyle Astro kullanılarak sıfırdan oluşturulan, Cloudflare Pages üzerinde ücretsiz barındırılan ve indirme butonları doğrudan GitHub Releases'taki son APK'ya bağlı olan stüdyo web sitesi.
 
 ---
 
 ## 🚀 Adım Adım Ekosistem Kurulumu
 
 ### Adım 1: GitHub Hesabı ve Personal Access Token (PAT) Alma
-
 1. GitHub üzerinde ücretsiz bir hesap aç.
 2. Sağ üstteki profil fotoğrafına tıkla → **Settings** → sol menünün en altında **Developer settings**.
 3. **Personal access tokens** → **Tokens (classic)** → **Generate new token (classic)** seç.
-4. Şu iki izni mutlaka işaretle:
-   * `repo` *(Repoları okuma, dosya oluşturma/güncelleme, branch ve PR açma)*
-   * `workflow` *(GitHub Actions `.yml` dosyalarını ekleyip güncelleyebilme)*
-5. Oluşan token'ı **hemen kopyala** ve güvenli bir yerde sakla.
+4. Şu iki izni mutlaka işaretle: `repo` ve `workflow`.
+5. Oluşan token'ı **hemen kopyala** ve güvenli bir yerde sakla. *(Asla bir repo içine yazma veya paylaşma!)*
 
-> **⚠️ Güvenlik Uyarısı:** Token'ını asla bir repo içine yazma, ekran görüntüsünde gösterme veya herkese açık yerde paylaşma.
-
----
-
-### Adım 2: GitHub MCP'yi Cloudflare Workers'a Yükleme (7/24 Online)
-
-Yerel (local) MCP kullandığında sadece kendi bilgisayarın açıkken kod yazdırabilirsin. Ancak MCP sunucunu **Cloudflare Workers**'a yüklediğinde:
-* Bilgisayarın kapalıyken bile **telefonundan** AI'a bağlanıp GitHub'da proje geliştirebilirsin.
-* `GITHUB_TOKEN` anahtarın Cloudflare'de şifreli `Secret` olarak durur.
-* Araya kendi belirlediğin bir `MCP_AUTH_KEY` güvenlik anahtarı koyarak sadece senin erişmeni sağlarsın.
-
-> 👉 Detaylı kurulum adımları ve güvenlik ayarları için: **[Cloudflare Workers Remote MCP Kurulum Rehberi](docs/cloudflare-mcp-kurulumu.md)**
-
----
+### Adım 2: Kendi GitHub MCP'ni Cloudflare Workers'a Yükleme (5 Dakika)
+1. Ücretsiz bir **Cloudflare** hesabı aç.
+2. [`templates/cloudflare-mcp-worker/index.js`](templates/cloudflare-mcp-worker/index.js) kodunu yeni bir Cloudflare Worker'a yapıştırıp yayınla.
+3. Worker'ın **Settings → Variables and Secrets** kısmından `GITHUB_TOKEN` ve kendi belirlediğin `MCP_AUTH_KEY` anahtarlarını **Secret** olarak ekle.
+4. Oluşan `.workers.dev` adresini AI istemcinin Remote MCP ayarlarına bağla.
 
 ### Adım 3: İlk Uygulamayı veya Web Sitesini Başlatma
-
-Tek cümlede *"bana devasa bir platform yap"* demek yerine **küçük, net ve adım adım** ilerle.
-
-**Örnek Mobil Uygulama Promptu:**
-```text
-GitHub MCP kullanarak "gunluk-takip-app" adında yeni bir private repo oluştur.
-Flutter ile sade, koyu temalı bir günlük alışkanlık takip uygulaması yapacağız.
-Önce klasör yapısını ve temel özellikleri bana planla, onayımla dosyaları oluştur.
-Ayrıca otomatik Android APK derlemek için .github/workflows/build-apk.yml dosyasını ekle.
-```
-
-**Örnek Web Sitesi Promptu:**
-```text
-GitHub MCP kullanarak "uygulama-web-sitesi" adında yeni bir repo oluştur.
-Astro kullanarak koyu temalı, hızlı ve SEO uyumlu bir tanıtım/indirme sitesi yapacağız.
-Ana sayfada uygulamanın özellikleri, ekran görüntüleri alanı ve GitHub Releases'taki
-son APK'ya yönlenen bir "Android APK İndir" butonu olsun.
-```
-
-> 💬 Tüm hazır kopyala-yapıştır şablonlar için: **[Prompt Kütüphanesi](docs/prompt-kutuphanesi.md)**
-
----
+Tek cümlede *"bana devasa bir platform yap"* demek yerine **küçük, net ve adım adım** ilerle. Hazır başlangıç, özellik ekleme ve hata çözdürme şablonları için **[Prompt Kütüphanesi](docs/prompt-kutuphanesi.md)** sayfasını kullan.
 
 ### Adım 4: Bilgisayarsız APK Derleme (GitHub Actions + Releases)
-
-Kendi bilgisayarında Android Studio veya Flutter kurulu olmasına gerek yok:
-1. Repondaki `.github/workflows/build-apk.yml` dosyası için hazır **[`templates/build-apk.yml`](templates/build-apk.yml)** şablonunu kullan.
+1. Reponda `.github/workflows/build-apk.yml` dosyası için hazır **[`templates/build-apk.yml`](templates/build-apk.yml)** şablonunu kullan.
 2. Repo → **Settings → Actions → General → Workflow permissions** ayarını **Read and write permissions** yapıp kaydet.
-3. Her `main` güncellemesinde GitHub sunucuları 3-5 dakika içinde APK'yı derler ve reponun **Releases** kısmına yükler.
-4. Telefonundan **Releases** bölümüne gir, `.apk` dosyasına dokun, indir ve kur! *(ZIP açmakla bile uğraşmazsın.)*
-
----
+3. Her `main` güncellemesinde GitHub sunucuları 3-5 dakika içinde APK'yı derler ve reponun **Releases** kısmına yükler. Telefonundan tek tıkla indirip kur!
+4. Güncellemelerde verilerinin silinmemesi için bir kez **[Android Keystore Rehberi](docs/android-keystore-rehberi.md)** adımlarını uygula.
 
 ### Adım 5: Sıfır Maliyetle Web Sitesi Derleme ve Hostlama (Cloudflare Pages)
-
-Aynı akış web siteleri için çok daha hızlı çalışır:
 1. **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git** yolundan web sitenin GitHub reposunu seç.
 2. Framework olarak **Astro** (veya kullandığın teknolojiyi) seçip **Save and Deploy** de.
-3. Bundan sonra yapay zeka MCP üzerinden sitede bir renk, yazı veya yeni sayfa değiştirdiğinde siten **~1 dakika içinde otomatik derlenip canlıya geçer**.
-4. Sitedeki **"İndir"** butonunu GitHub Releases'taki son APK'ya bağladığında, **0 TL sunucu maliyetiyle** çalışan eksiksiz bir yazılım stüdyosu altyapın hazır olur.
-
-> 🌐 `_redirects` ile temiz indirme linki oluşturma, Cloudflare R2 medya depolama, Pages + Workers API kombini ve tüm ücretsiz hosting taktikleri için: **[Tam Ekosistem ve 0 TL Hosting Taktikleri](docs/ekosistem-ve-hosting-taktikleri.md)**
-
----
+3. AI her commit attığında siten **~1 dakika içinde otomatik derlenip canlıya geçer**.
+4. Sitedeki **"İndir"** butonunu `_redirects` ile GitHub Releases'taki son APK'ya bağla. *(Tüm ücretsiz hosting taktikleri: **[Ekosistem ve 0 TL Hosting Taktikleri](docs/ekosistem-ve-hosting-taktikleri.md)**)*
 
 ### Adım 6: Güvenli Geliştirme (Branch ve Pull Request)
-
-Çalışan uygulamanı veya canlı web siteni bozmamak için büyük değişiklikleri her zaman ayrı bir branch'te yaptır:
 
 <p align="center">
   <img src="assets/branch-workflow.svg" alt="Güvenli Geliştirme: Branch ve Pull Request Mantığı" width="100%" />
@@ -157,16 +124,16 @@ Aynı akış web siteleri için çok daha hızlı çalışır:
 
 ## 💡 Altın İpuçları (Bunu Bilmeyen Yarı Yolda Kalır)
 
-1. **Tek Sohbette Sonsuza Kadar Devam Etme:** Sohbet uzadıkça yapay zekanın bağlamı (context) dolar ve döngüye (loop) girmeye başlar. Bir özellik bittiğinde **yeni sohbet aç** ve *"GitHub'daki şu repoyu incele, kaldığımız yerden devam edelim"* de.
+1. **`MIMARI.md` Tut ve Yeni Sohbete Geçmekten Çekinme:** Sohbet uzadıkça yapay zekanın bağlamı (context) dolar ve döngüye (loop) girer. Her büyük özellikten sonra `MIMARI.md` dosyasını güncelletip yeni sohbetten devam et. *(Detaylar: [Proje Hafızası Taktiği](docs/proje-hafizasi-takigi.md))*
 2. **Küçük Adımlarla İlerle:** Aynı anda 10 özellik isteme. 1 özellik iste → derle → test et → onay ver → sıradakine geç.
-3. **Kırmızı Çarpıdan Korkma:** GitHub Actions veya Cloudflare Pages derleme hatası verirse logun ilgili kısmını kopyalayıp AI'a yapıştır; çoğu zaman saniyeler içinde çözer.
-4. **APK'yı Site Reposuna Atma:** Web sitesi reposuna büyük APK dosyası koymak yerine APK'yı **GitHub Releases**'ta tut; web sitenden sadece indirme linki ver.
-5. **Verilerin Silinmemesi İçin Keystore Kullan:** Android uygulamanı her güncellemede eski sürümü silmeden üstüne kurabilmek için sabit Keystore oluşturup GitHub Secrets'a ekle. *(Detaylar: [Sorun Giderme](docs/sorun-giderme.md))*
+3. **Kırmızı Çarpıdan Korkma:** GitHub Actions veya Cloudflare Pages hata verirse logun ilgili kısmını kopyalayıp AI'a yapıştır; çoğu zaman saniyeler içinde çözer.
+4. **APK'yı Site Reposuna Atma:** Web sitesi reposuna büyük APK dosyası koyma (Pages'te 25 MB sınırı var); APK'yı **GitHub Releases**'ta (dosya başı 2 GB ücretsiz) tut, siteden sadece link ver.
+5. **Bilgisayar Şart Değil:** Tüm süreci (prompt yazma, PR onaylama, Releases'dan APK indirme) tamamen telefonundan yürütebilirsin.
 
 ---
 
 ## 🤝 Katkıda Bulunma
 
-Bu rehbere kendi hosting taktiklerini, MCP kurulum deneyimlerini veya işe yarayan promptlarını eklemek istersen **Issue** ya da **Pull Request** açabilirsin.
+Bu rehbere kendi hosting taktiklerini, farklı Cloudflare MCP şablonlarını veya işe yarayan promptlarını eklemek istersen **Issue** ya da **Pull Request** açabilirsin.
 
 **Fikrini erteleme — sıfır kod ve sıfır sunucu maliyetiyle kendi ekosistemini kurmaya başla!** 🚀
