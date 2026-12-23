@@ -7,36 +7,40 @@
     </linearGradient>
     <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#fb923c"/>
     </linearGradient>
   </defs>
 
   <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
   <rect x="2" y="2" width="1196" height="316" rx="18" fill="none" stroke="#10b981" stroke-opacity="0.35" stroke-width="2"/>
 
-  <!-- Decorative grid dots -->
-  <circle cx="1060" cy="70" r="90" fill="#10b981" fill-opacity="0.06"/>
-  <circle cx="1110" cy="240" r="120" fill="#38bdf8" fill-opacity="0.05"/>
+  <!-- Decorative glow -->
+  <circle cx="1060" cy="70" r="95" fill="#10b981" fill-opacity="0.06"/>
+  <circle cx="1110" cy="240" r="125" fill="#38bdf8" fill-opacity="0.06"/>
 
   <!-- Pill badge -->
-  <rect x="64" y="48" width="330" height="34" rx="17" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.5"/>
-  <text x="229" y="70" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#34d399" letter-spacing="0.5">AI + GITHUB MCP + GITHUB ACTIONS</text>
+  <rect x="64" y="46" width="440" height="34" rx="17" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="284" y="68" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#34d399" letter-spacing="0.5">AI + CLOUDFLARE MCP + GITHUB ACTIONS + PAGES</text>
 
   <!-- Main Title -->
-  <text x="64" y="148" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="48" font-weight="800" fill="#f8fafc">Sıfır Kod ile Mobil Vibe Coding</text>
-  <rect x="64" y="166" width="220" height="4" rx="2" fill="url(#accent)"/>
+  <text x="64" y="146" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800" fill="#f8fafc">Sıfır Kod Bulut Ekosistemi Rehberi</text>
+  <rect x="64" y="164" width="260" height="4" rx="2" fill="url(#accent)"/>
 
   <!-- Subtitle -->
-  <text x="64" y="212" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" fill="#cbd5e1">Hiç kod yazmadan, Android Studio kurmadan, sadece Yapay Zeka ve GitHub MCP</text>
-  <text x="64" y="242" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" fill="#cbd5e1">kullanarak kendi mobil uygulamanı üret ve telefonuna kur.</text>
+  <text x="64" y="210" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20.5" fill="#cbd5e1">Hiç kod yazmadan ve sunucu kiralamadan; 7/24 online MCP, bulutta APK derleme</text>
+  <text x="64" y="240" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20.5" fill="#cbd5e1">ve Cloudflare Pages ile kendi mobil uygulamanı + web siteni canlıya al.</text>
 
   <!-- Bottom tags -->
-  <rect x="64" y="268" width="150" height="28" rx="8" fill="#1e293b"/>
-  <text x="139" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">0 Satır Kod</text>
+  <rect x="64" y="268" width="130" height="28" rx="8" fill="#1e293b"/>
+  <text x="129" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">0 Satır Kod</text>
 
-  <rect x="228" y="268" width="180" height="28" rx="8" fill="#1e293b"/>
-  <text x="318" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">Bulutta APK Derleme</text>
+  <rect x="208" y="268" width="165" height="28" rx="8" fill="#1e293b"/>
+  <text x="290" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">7/24 Remote MCP</text>
 
-  <rect x="422" y="268" width="190" height="28" rx="8" fill="#1e293b"/>
-  <text x="517" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">Adım Adım Türkçe Rehber</text>
+  <rect x="387" y="268" width="185" height="28" rx="8" fill="#1e293b"/>
+  <text x="479" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">APK + Web Hosting</text>
+
+  <rect x="586" y="268" width="150" height="28" rx="8" fill="#1e293b"/>
+  <text x="661" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#34d399">0 TL Sunucu</text>
 </svg>
