@@ -1,0 +1,9 @@
+name = "github-remote-mcp"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+# Gizli değişkenleri (Secrets) bu dosyaya ASLA yazma!
+# Cloudflare Dashboard -> Worker -> Settings -> Variables and Secrets kısmından
+# veya terminalden şu komutlarla şifreli olarak ekle:
+#   npx wrangler secret put GITHUB_TOKEN
+#   npx wrangler secret put MCP_AUTH_KEY
