@@ -1,0 +1,94 @@
+# Bu dosyayı kendi Flutter projenizde şu konuma kaydedin:
+# .github/workflows/build-apk.yml
+#
+# Her main branch'e kod gönderildiğinde (veya Actions sekmesinden manuel
+# başlatıldığında) GitHub sunucularında otomatik APK derler ve hem
+# Artifacts hem de Releases sekmesine indirilebilir .apk olarak yükler.
+
+name: Android APK Derle (Bulut)
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: Release APK Oluştur
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repo kodlarını çek
+        uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Gradle önbelleği yükle (derlemeyi hızlandırır)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Flutter (stable) kur
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Paketleri yükle
+        run: flutter pub get
+
+      - name: Android APK derle (arm64 - modern telefonlar için hızlı ve küçük)
+        run: |
+          flutter build apk --release --target-platform android-arm64
+          cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/uygulama-son-surum.apk
+
+      - name: Derleme zamanını al
+        id: meta
+        run: echo "build_time=$(TZ='Europe/Istanbul' date '+%d.%m.%Y %H:%M')" >> "$GITHUB_OUTPUT"
+
+      - name: APK dosyasını Artifacts olarak sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: uygulama-son-surum-apk
+          path: build/app/outputs/flutter-apk/uygulama-son-surum.apk
+          retention-days: 14
+
+      - name: Etiketi son commite taşı
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -f latest-build
+          git push -f origin latest-build
+
+      - name: Releases sayfasına doğrudan indirilebilir APK yükle
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: "Son Test Sürümü (APK)"
+          body: |
+            GitHub Actions ile otomatik derlenen son Android APK sürümü (`android-arm64`).
+            - **Derleme Tarihi:** ${{ steps.meta.outputs.build_time }} (TR)
+            - **Commit:** `${{ github.sha }}`
+            - **Son Değişiklik:** ${{ github.event.head_commit.message || 'Manuel derleme' }}
+          draft: false
+          prerelease: false
+          files: build/app/outputs/flutter-apk/uygulama-son-surum.apk
