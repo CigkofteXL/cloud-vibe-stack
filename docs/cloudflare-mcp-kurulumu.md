@@ -2,7 +2,20 @@
 
 Standart yerel (local) MCP kurulumlarında bilgisayarının sürekli açık olması ve terminalde bir sunucunun çalışması gerekir. Peki ya **otobüste, okulda veya telefondan** yapay zekaya kod yazdırmak istersen?
 
-İşte burada **Cloudflare Workers** devreye giriyor. Kendi GitHub MCP sunucunu Cloudflare Workers üzerine yüklediğinde, tamamen **ücretsiz** ve **7/24 ayakta duran** bir Remote MCP URL'in olur.
+İşte burada **Cloudflare Workers** devreye giriyor. Kendi GitHub MCP sunucunu Cloudflare Workers üzerine yüklediğinde, tamamen **ücretsiz**, **7/24 ayakta duran** ve kontrolü tamamen sende olan bir Remote MCP URL'in olur.
+
+---
+
+## ❓ Neden Mağazadaki Hazır GitHub MCP Değil de Kendi MCP'miz?
+
+Haklı olarak şunu sorabilirsin: *"Hazır web mağazalarında (örneğin Gemini'nin web mağazasında) zaten GitHub MCP var, neden kendi Cloudflare Worker'ımızı kuruyoruz?"*
+
+Gerçek kullanım deneyiminde bu yola geçmemizin çok net sebepleri var:
+
+1. **Hazır Mağaza MCP'lerindeki Sorunlar:** Gemini'nin web mağazasındaki hazır GitHub MCP'si zaman zaman dosya güncellerken SHA çakışmaları, eksik/hantal araç yanıtları, bağlantı kopmaları veya yetki/kısıtlama problemleri çıkarabiliyor. Uzun bir projeyi sıfırdan kurarken yarı yolda takılmak tüm akışı bozuyor.
+2. **Çok Daha Özgür ve Esnek:** Kendi Worker'ını yazdığında kuralları sen belirlersin. Örneğin `create_or_update_file` aracında dosya SHA'sını arka planda otomatik çektirirsin, AI her seferinde SHA aramakla uğraşmaz ve hata oranı ciddi şekilde düşer.
+3. **Sadece İhtiyacın Olan Araçlar:** Hazır MCP'ler onlarca gereksiz araç tanımıyla AI'ın bağlamını (context) şişirebilir. Kendi MCP'nde sadece gerçekten kullandığın 7-8 temiz aracı tutarsın; yapay zeka hem daha hızlı hem daha akıllı çalışır.
+4. **Tam Kontrol ve Güvenlik:** Hangi repolara veya işlemlere izin verileceğini, hangi özel araçların ekleneceğini doğrudan kendi kodundan yönetirsin.
 
 ---
 
@@ -10,73 +23,57 @@ Standart yerel (local) MCP kurulumlarında bilgisayarının sürekli açık olma
 
 * **Bilgisayar Gerekmez:** Sunucu Cloudflare'in küresel ağında çalışır; telefonundan bile AI'a bağlayıp GitHub'da işlem yaptırabilirsin.
 * **Ücretsiz Kota Çok Geniş:** Cloudflare Workers ücretsiz planında günlük **100.000 istek (request)** hakkı verir. Bireysel vibe coding için bu kotayı doldurmak neredeyse imkansızdır.
-* **Sıfır Soğuk Başlatma (Cold Start):** Ücretsiz diğer servisler (Render vb.) gibi 15 dakika sonra uykuya geçmez, anında tepki verir.
+* **Sıfır Soğuk Başlatma (Cold Start):** Ücretsiz diğer servisler gibi 15 dakika sonra uykuya geçmez, anında tepki verir.
 * **Güvenli Secret Yönetimi:** GitHub Personal Access Token (PAT) anahtarın kodun içine yazılmaz; Cloudflare panelinde şifreli `Secret` olarak saklanır.
 
 ---
 
 ## 🧩 Çalışma Mantığı
 
-```mermaid
-flowchart LR
-    A[📱 Telefon / Web AI İstemcisi] -->|HTTPS + Gizli Anahtar| B[☁️ Cloudflare Worker\nRemote GitHub MCP]
-    B -->|GitHub REST API + PAT Secret| C[🐙 GitHub Hesabın]
-    C -->|Dosya / Commit / PR Sonucu| B
-    B -->|JSON-RPC Yanıtı| A
-```
+<p align="center">
+  <img src="../assets/architecture-flow.svg" alt="Mobil Vibe Coding Mimarisi: Fikirden Telefona Tam Akış" width="100%" />
+</p>
 
 Cloudflare Worker burada güvenli bir **tercüman (köprü)** görevi görür:
 1. AI istemcin, Worker URL'ine *"şu dosyayı oku"* veya *"şu branch'e commit at"* isteği yollar.
-2. Worker önce gelen isteğin senden geldiğini doğrular (Bearer Token / API Key kontrolü).
+2. Worker önce gelen isteğin senden geldiğini doğrular (`Authorization: Bearer <MCP_AUTH_KEY>`).
 3. Ardından kendi içinde şifreli tuttuğu `GITHUB_TOKEN` ile GitHub API'ye güvenli isteği atar ve sonucu AI'a döndürür.
 
 ---
 
-## 🚀 Adım Adım Cloudflare Workers Üzerinde Remote MCP Kurulumu
+## 🚀 Adım Adım Kurulum (Hazır Şablonla 5 Dakika!)
 
-### 1. Hazırlık
-* Ücretsiz bir **Cloudflare** hesabı aç.
-* GitHub'dan `repo` ve `workflow` yetkili bir **Personal Access Token (PAT)** al.
-* Kendine rastgele, kimsenin tahmin edemeyeceği bir **MCP Erişim Şifresi** belirle (örneğin `MCP_AUTH_KEY`).
+Sıfırdan kod yazmana bile gerek yok. Bu repodaki **sıfır bağımlılıklı hazır şablonu** doğrudan kullanabilirsin:
 
-### 2. Worker Projesini Oluşturma (İki Yol)
-* **Yol A — GitHub'dan Otomatik Deploy (Önerilen):**
-  1. Kendi Remote GitHub MCP kodunu (TypeScript / JavaScript — Streamable HTTP veya SSE destekli) bir **private** GitHub reposuna koy.
-  2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Workers** → **Connect to Git** yolunu izle ve reponu bağla.
-  3. Bundan sonra MCP sunucuna yeni bir araç (tool) eklediğinde repo güncellenir güncellenmez Cloudflare otomatik yayınlar.
-* **Yol B — Wrangler CLI ile Tek Komutta Yükleme:**
-  Bilgisayarında Node.js varsa terminalden `npx wrangler deploy` komutuyla Worker'ı saniyeler içinde canlıya alabilirsin.
+👉 **[Hazır Cloudflare Worker MCP Şablonu (`templates/cloudflare-mcp-worker/`)](../templates/cloudflare-mcp-worker/README.md)**
 
-### 3. Şifreli Değişkenleri (Secrets) Tanımlama
-Worker'ın ayarlarına gir: **Settings → Variables and Secrets → Add**
+### Özet Adımlar
+1. Ücretsiz bir **Cloudflare** hesabı aç.
+2. **Workers & Pages → Create → Create Worker** yolundan yeni bir Worker oluştur.
+3. **Edit code** ekranında [`templates/cloudflare-mcp-worker/index.js`](../templates/cloudflare-mcp-worker/index.js) dosyasının içeriğini yapıştırıp **Deploy** de.
+4. Worker ayarlarına gir: **Settings → Variables and Secrets → Add**
 
 | Değişken Adı | Tür | Ne Yazılır? |
 | :--- | :--- | :--- |
 | `GITHUB_TOKEN` | **Secret** (Şifreli) | GitHub'dan aldığın `repo` + `workflow` yetkili PAT anahtarı |
 | `MCP_AUTH_KEY` | **Secret** (Şifreli) | Sadece senin AI istemcinin Worker'a erişmesi için belirlediğin gizli şifre |
 
-> **⚠️ Kritik Güvenlik Kuralı:** `MCP_AUTH_KEY` (veya OAuth) koruması koymadan Worker'ını asla herkese açık bırakma. Aksi halde URL'ini bulan herkes senin GitHub hesabında işlem yapabilir.
+> **⚠️ Kritik Güvenlik Kuralı:** `MCP_AUTH_KEY` koruması koymadan Worker'ını asla herkese açık bırakma. Aksi halde URL'ini bulan herkes senin GitHub hesabında işlem yapabilir.
 
-### 4. AI İstemcisine Bağlama
-Worker yayına alındığında sana şuna benzer bir adres verir:
-`senin-mcp-adın.kullaniciadin.workers.dev/mcp`
-
-Kullandığın AI istemcisinin **Remote MCP / Custom Connector** ayarlarına bu URL'i ve `Authorization: Bearer <MCP_AUTH_KEY>` bilgisini (veya istemcinin desteklediği kimlik doğrulama yöntemini) gir. Artık telefonundan bile GitHub'ını yönetebilirsin!
+5. Worker yayına alındığında sana verilen `.workers.dev` adresini ve `MCP_AUTH_KEY` bilgisini AI istemcinin **Remote MCP / Custom Connector** ayarlarına gir. Artık telefonundan bile GitHub'ını yönetebilirsin!
 
 ---
 
-## 🛠️ Bir GitHub MCP Sunucusunda Olması Gereken Temel Araçlar (Tools)
+## 🌍 Sadece GitHub Değil: Kendi Farklı MCP'lerini de Üretebilirsin!
 
-Kendi Worker'ını yapay zekaya yazdıracaksan şu 8-9 temel aracı ekletmen komple bir vibe coding deneyimi için fazlasıyla yeterlidir:
+Bu mimariyi bir kez kurduğunda sadece GitHub ile sınırlı kalmazsın. Aynı Cloudflare Workers yapısıyla yapay zekaya **istediğin her sistemin kapısını açabilirsin**:
 
-1. `list_repos` — Hesaptaki repoları listeler.
-2. `create_repository` — Yeni repo açar.
-3. `list_dir` — Klasör içindeki dosya ve alt klasörleri görür.
-4. `read_file` / `read_multiple_files` — Kodları düz metin olarak okur.
-5. `list_branches` — Mevcut dalları listeler.
-6. `create_branch` — Yeni geliştirme dalı açar.
-7. `create_or_update_file` — Dosya oluşturur veya günceller *(SHA değerini otomatik çekerse çok daha az hata verir)*.
-8. `create_pull_request` — Değişiklikleri `main`'e almak için PR açar.
+* **Kendi Web Siten / Backend API'n için MCP:** Kendi yazdığın bir API'yi (örneğin ürün ekleme, duyuru yayınlama, istatistik çekme) AI'a araç olarak bağlayabilirsin.
+* **Cloudflare Yönetim MCP'si:** DNS kayıtlarını, Pages deploy durumlarını veya R2 dosyalarını sohbetten kontrol edebilirsin.
+* **Discord / Telegram Bildirim MCP'si:** AI yeni bir özellik bitirip APK derlediğinde otomatik olarak Discord sunucuna veya Telegram kanalına sürüm notu atabilir.
+* **Bulut Not Defteri / Hafıza MCP'si (Cloudflare KV / D1):** Proje fikirlerini, yapılacaklar listesini veya ders/çalışma planlarını doğrudan kendi veritabanına kaydettirebilirsin.
+
+Tek yapman gereken, şablondaki `TOOLS` listesine yeni aracı eklemek ve `runTool` içine o servisin API isteğini yazmak — üstelik bu kodu da yine yapay zekaya yazdırabilirsin!
 
 ---
 
