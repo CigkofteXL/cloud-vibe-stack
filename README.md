@@ -43,8 +43,8 @@ Bugün ise doğru bulut mimarisiyle **0 satır kod yazarak** çalışan, günlü
 
 *"Gemini'nin web mağazasında zaten hazır GitHub MCP var, neden kendi Cloudflare Worker MCP'mizi kuruyoruz?"* diye sorabilirsin. Bu yola geçmemizin çok somut sebepleri var:
 
-* **Mağazadaki Hazır GitHub MCP'nin Sorunları:** Gemini'nin web mağazasındaki hazır GitHub MCP'si pratikte dosya güncellerken SHA çakışmaları, kısıtlı veya hantal araç yanıtları ve beklenmedik bağlantı/yetki hataları çıkarabiliyor. Uzun bir projeyi sıfırdan kurarken yarı yolda takılmak bütün ritmi bozuyor.
-* **Bizim Yöntemimiz Çok Daha Özgür:** Kendi Cloudflare Worker MCP'ni kurduğunda kontrol tamamen sende olur. Dosya güncellerken SHA'yı arka planda otomatik çektirirsin, AI'ın kafasını karıştıran gereksiz 40 araç yerine sadece kullandığın 7-8 temiz aracı koyarsın; hem daha hızlı hem daha kararlı çalışır.
+* **Mağazadaki Hazır GitHub MCP'nin Sorunları:** Gemini'nin web mağazasındaki hazır GitHub MCP'si pratikte dosya güncellerken sürüm çakışmaları, kısıtlı veya hantal araç yanıtları ve beklenmedik bağlantı/yetki hataları çıkarabiliyor. Uzun bir projeyi sıfırdan kurarken yarı yolda takılmak bütün ritmi bozuyor.
+* **Bizim Yöntemimiz Çok Daha Özgür ve Sade:** Kendi Cloudflare Worker MCP'ni kurduğunda kontrol tamamen sende olur. Yapay zeka her şeyi doğrudan **düz metin (UTF-8)** olarak okuyup yazar; GitHub API'sinin arka planda istediği Base64 dönüşümü veya dosya sürüm kimliği (SHA) gibi teknik detayları Worker otomatik halleder. Ayrıca AI'ın kafasını karıştıran gereksiz 40 araç yerine sadece kullandığın 7-8 temiz aracı koyarsın; hem daha hızlı hem daha kararlı çalışır.
 * **Sadece GitHub ile Sınırlı Değilsin:** Bu mantığı bir kez kavradığında kendi ihtiyacına göre **bambaşka MCP'ler** de oluşturabilirsin — Discord/Telegram duyuru botu MCP'si, kendi özel API'n için MCP, Cloudflare KV/D1 bulut not defteri MCP'si veya kendi siteni yöneten özel araçlar gibi.
 
 > 👉 5 dakikada kendi Remote MCP'ni ayağa kaldırmak için: **[Cloudflare MCP Kurulumu](docs/cloudflare-mcp-kurulumu.md)** ve **[Hazır Worker Şablonu](templates/cloudflare-mcp-worker/README.md)**
