@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04120e"/>
+      <stop offset="50%" stop-color="#071f18"/>
+      <stop offset="100%" stop-color="#0b1520"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect x="2" y="2" width="1196" height="316" rx="18" fill="none" stroke="#10b981" stroke-opacity="0.35" stroke-width="2"/>
+
+  <circle cx="1060" cy="70" r="95" fill="#10b981" fill-opacity="0.06"/>
+  <circle cx="1110" cy="240" r="125" fill="#38bdf8" fill-opacity="0.06"/>
+
+  <rect x="64" y="46" width="460" height="34" rx="17" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="294" y="68" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#34d399" letter-spacing="0.5">AI + CLOUDFLARE MCP + GITHUB ACTIONS + PAGES</text>
+
+  <text x="64" y="146" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800" fill="#f8fafc">Cloud Vibe Stack — Zero-Code Guide</text>
+  <rect x="64" y="164" width="260" height="4" rx="2" fill="url(#accent)"/>
+
+  <text x="64" y="210" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20.5" fill="#cbd5e1">Build, compile, and ship Android APKs and live websites with zero manual code</text>
+  <text x="64" y="240" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20.5" fill="#cbd5e1">and $0 server costs — powered by a 24/7 Remote MCP on Cloudflare Workers.</text>
+
+  <rect x="64" y="268" width="130" height="28" rx="8" fill="#1e293b"/>
+  <text x="129" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">0 Lines Coded</text>
+
+  <rect x="208" y="268" width="165" height="28" rx="8" fill="#1e293b"/>
+  <text x="290" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">24/7 Remote MCP</text>
+
+  <rect x="387" y="268" width="185" height="28" rx="8" fill="#1e293b"/>
+  <text x="479" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">APK + Web Hosting</text>
+
+  <rect x="586" y="268" width="150" height="28" rx="8" fill="#1e293b"/>
+  <text x="661" y="287" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#34d399">$0 Server Cost</text>
+</svg>
