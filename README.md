@@ -6,9 +6,9 @@
   <img src="assets/en/hero-banner.svg" alt="Cloud Vibe Stack — Zero-Code Cloud Ecosystem Guide" width="100%" />
 </p>
 
-> **Write zero manual code, skip heavy local SDK setups, and pay $0 in server bills**—combine AI, **your own Cloudflare Workers Remote MCP server**, **GitHub Actions**, and **Cloudflare Pages** to build, compile, and ship both **Android apps (`.apk`) and live websites** straight from your phone or browser.
+> **Write zero manual code, skip heavy local SDK setups, and pay $0 in server bills**—combine AI, **your own Cloudflare Workers Remote MCP server**, **GitHub Actions**, and **Cloudflare Pages** to build, compile, and ship **Android apps (`.apk`), live websites, and a 24/7 Obsidian AI Brain** straight from your phone or browser.
 
-**Cloud Vibe Stack** is a complete guide and starter kit for a **24/7 online cloud vibe-coding ecosystem** (like an always-online Claude Code workflow) that takes you from idea to installed Android APK and live website at **$0/month server cost**.
+**Cloud Vibe Stack** is a complete guide and starter kit for a **24/7 online cloud vibe-coding ecosystem** (like an always-online Claude Code workflow) that takes you from idea to installed Android APK, live website, and synced Obsidian AI memory at **$0/month server cost**.
 
 ---
 
@@ -24,12 +24,14 @@
 ### 📦 Ready-to-Use Templates (Copy & Deploy)
 * ☁️ **[Cloudflare Workers Remote GitHub MCP Template (`templates/cloudflare-mcp-worker/`)](templates/cloudflare-mcp-worker/README.en.md)** — Zero-dependency Worker you can deploy in 5 minutes for a 24/7 Remote MCP.
 * 🤖 **[Android APK Cloud Build Workflow (`templates/build-apk.yml`)](templates/build-apk.yml)** — Compiles Flutter in the cloud and uploads a direct-download APK to GitHub Releases.
+* 🖤 **[Haduva AMOLED Obsidian Theme & `.gitignore` Template (`templates/obsidian-amoled-theme/`)](templates/obsidian-amoled-theme/haduva-amoled.css)** — Eye-friendly `#000000` AMOLED CSS snippet and PC/Mobile conflict-free `.gitignore`.
 
 ### 📖 Deep-Dive Guides
 * ☁️ **[Deploying GitHub MCP on Cloudflare Workers & Building Custom MCPs (`docs/en/cloudflare-mcp-setup.md`)](docs/en/cloudflare-mcp-setup.md)**
+* 🧠 **[24/7 Obsidian + GitHub AI Brain (Orchestrator) & Android GitSync Guide (`docs/en/obsidian-ai-brain-guide.md`)](docs/en/obsidian-ai-brain-guide.md)** — Sync PC + Android + AI without Syncthing via OpenSSH/`gh`, AMOLED theme, and controlled local PC access.
 * 🌐 **[Full Cloud Ecosystem & $0 Hosting Tactics (`docs/en/ecosystem-and-hosting-tactics.md`)](docs/en/ecosystem-and-hosting-tactics.md)**
 * 🔐 **[Android Fixed Keystore Guide (`docs/en/android-keystore-guide.md`)](docs/en/android-keystore-guide.md)** — Update your app without wiping user data.
-* 🧠 **[The Project Memory (`ARCHITECTURE.md`) Tactic (`docs/en/project-memory-tactic.md`)](docs/en/project-memory-tactic.md)** — Prevent AI amnesia and infinite loops.
+* 🗂️ **[The Project Memory (`ARCHITECTURE.md`) Tactic (`docs/en/project-memory-tactic.md`)](docs/en/project-memory-tactic.md)** — Prevent AI amnesia and infinite loops.
 * 💬 **[Copy-Paste Prompt Library (`docs/en/prompt-library.md`)](docs/en/prompt-library.md)**
 * 🛠️ **[Troubleshooting & Common Fixes (`docs/en/troubleshooting.md`)](docs/en/troubleshooting.md)**
 
@@ -70,7 +72,7 @@ Not just a single APK—**mobile app + companion website + automated release hos
 | **You (Phone / Browser)** | Product director — describe features, review, and test live builds | Free |
 | **AI Assistant** | Developer — reads files, writes code, fixes build errors | Depends on your AI plan |
 | **Cloudflare Workers (Remote MCP)** | 24/7 cloud bridge — connects AI to GitHub & custom APIs even with your PC off | **$0** (100k free requests/day) |
-| **GitHub Repos** | Central hub — stores both mobile app and website source code | **$0** (Unlimited public/private repos) |
+| **GitHub Repos** | Central hub — stores mobile app, website code, and your Obsidian AI Brain vault | **$0** (Unlimited public/private repos) |
 | **GitHub Actions + Releases** | Mobile factory — builds Flutter APKs in the cloud and hosts up to 2 GB/file | **$0** |
 | **Cloudflare Pages** | Web factory & hosting — auto-builds Astro/React/HTML with unlimited bandwidth | **$0** (Optional annual custom domain) |
 
@@ -123,6 +125,9 @@ Avoid one-line mega-prompts like *"build me Instagram."* Work in **small, clear 
 
 * **Mobile apps:** AI codes on a feature branch → opens a PR → merge triggers a new APK build.
 * **Websites (Cloudflare Pages):** AI codes on a feature branch → Cloudflare automatically generates a **live preview URL** → inspect the live design before merging into `main`.
+
+### Step 7: 24/7 Obsidian + GitHub AI Brain (Orchestrator)
+Keep shared project memory, tasks, and architecture decisions synced across **PC + Android Phone + AI** at $0 cost by following the **[Obsidian + GitHub AI Brain Guide](docs/en/obsidian-ai-brain-guide.md)**.
 
 ---
 
