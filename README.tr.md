@@ -6,9 +6,9 @@
   <img src="assets/hero-banner.svg" alt="Cloud Vibe Stack — Sıfır Kod Bulut Ekosistemi Rehberi" width="100%" />
 </p>
 
-> **Hiç kod yazmadan, bilgisayar başında saatlerce kurulumla uğraşmadan ve sunucu kiralamadan**; sadece Yapay Zeka (AI), **kendi Cloudflare Workers Remote MCP sunucun**, **GitHub Actions** ve **Cloudflare Pages** birleşimiyle kendi **mobil uygulamanı + web siteni + 7/24 Obsidian YZ beynini** baştan sona inşa edip canlıya alabilirsin.
+> **Hiç kod yazmadan, bilgisayar başında saatlerce kurulumla uğraşmadan ve sunucu kiralamadan**; sadece Yapay Zeka (AI), **kendi Cloudflare Workers Remote MCP sunucun**, **GitHub Actions** ve **Cloudflare Pages** birleşimiyle kendi **mobil uygulamanı + web siteni** baştan sona inşa edip canlıya alabilirsin.
 
-**Cloud Vibe Stack**; bir nevi **7/24 online Claude Code** ve **bulut vibe coding ekosistemi** mantığıyla, 0 satır kod yazarak hem Android uygulaması (`.apk`) hem de tanıtım/ürün web sitesi geliştirme, derleme, **0 TL sunucu maliyetiyle** hostlama ve **Obsidian + GitHub ile ortak yapay zeka hafızası** kurma sürecini adım adım anlatan eksiksiz bir Türkçe rehber ve başlangıç kitidir.
+**Cloud Vibe Stack**; bir nevi **7/24 online Claude Code** ve **bulut vibe coding ekosistemi** mantığıyla, 0 satır kod yazarak hem Android uygulaması (`.apk`) hem de tanıtım/ürün web sitesi geliştirme, derleme ve **0 TL sunucu maliyetiyle** hostlama sürecini adım adım anlatan eksiksiz bir Türkçe rehber ve başlangıç kitidir.
 
 ---
 
@@ -24,14 +24,14 @@
 ### 📦 Hazır Şablonlar (Kopyala & Çalıştır)
 * ☁️ **[Hazır Cloudflare Workers Remote GitHub MCP Şablonu (`templates/cloudflare-mcp-worker/`)](templates/cloudflare-mcp-worker/README.md)** — Sıfır bağımlılıkla 5 dakikada kendi 7/24 MCP sunucunu kur.
 * 🤖 **[Hazır Android APK Derleme Dosyası (`templates/build-apk.yml`)](templates/build-apk.yml)** — Flutter kodunu bulutta derleyip direkt Releases sayfasına APK olarak yükler.
-* 🖤 **[Haduva AMOLED Obsidian Teması & `.gitignore` Şablonu (`templates/obsidian-amoled-theme/`)](templates/obsidian-amoled-theme/haduva-amoled.css)** — Göz yormayan `#000000` AMOLED tema snippet'ı ve PC/Mobil çakışma önleyici `.gitignore`.
+* 🎨 **[Göz Yormayan AMOLED Obsidian Teması (`templates/obsidian-amoled-theme.css`)](templates/obsidian-amoled-theme.css)** — PC ve Android Obsidian için tam siyah & zümrüt CSS parçacığı.
 
 ### 📖 Detaylı Alt Rehberler
 * ☁️ **[Cloudflare Workers Remote MCP Kurulumu ve Kendi Farklı MCP'lerini Yazma (`docs/cloudflare-mcp-kurulumu.md`)](docs/cloudflare-mcp-kurulumu.md)**
-* 🧠 **[Obsidian + GitHub ile 7/24 YZ Beyin (Orkestratör) & Android GitSync Rehberi (`docs/obsidian-yz-beyin-rehberi.md`)](docs/obsidian-yz-beyin-rehberi.md)** — Syncthing olmadan PC + Telefon + AI senkronu, OpenSSH/`gh` kurulumu, AMOLED tema ve kontrollü PC erişimi.
 * 🌐 **[Tam Ekosistem Kurulumu ve 0 TL Hosting Taktikleri (`docs/ekosistem-ve-hosting-taktikleri.md`)](docs/ekosistem-ve-hosting-taktikleri.md)**
 * 🔐 **[Android Sabit İmza (Keystore) Rehberi (`docs/android-keystore-rehberi.md`)](docs/android-keystore-rehberi.md)** — Güncellemede uygulama verilerin silinmesin.
-* 🗂️ **[Proje Hafızası (`MIMARI.md`) Taktiği (`docs/proje-hafizasi-takigi.md`)](docs/proje-hafizasi-takigi.md)** — AI unutmasın ve döngüye girmesin.
+* 🧠 **[Proje Hafızası (`MIMARI.md`) Taktiği (`docs/proje-hafizasi-takigi.md`)](docs/proje-hafizasi-takigi.md)** — AI unutmasın ve döngüye girmesin.
+* 🗂️ **[Obsidian + GitHub Senkronu, YZ Beyin İskeleti ve Kontrollü PC/KDE Connect Erişimi (`docs/obsidian-github-ve-pc-kontrol.md`)](docs/obsidian-github-ve-pc-kontrol.md)** — Syncthing olmadan 0 TL PC+Android not senkronu, ortak AI hafızası ve güvenli yerel PC MCP mimarisi.
 * 💬 **[Kopyala-Yapıştır Prompt Kütüphanesi (`docs/prompt-kutuphanesi.md`)](docs/prompt-kutuphanesi.md)**
 * 🛠️ **[Sorun Giderme ve Hata Çözümleri (`docs/sorun-giderme.md`)](docs/sorun-giderme.md)**
 
@@ -72,7 +72,7 @@ Sadece tek bir uygulama değil; **uygulama + web sitesi + otomatik indirme dağ�
 | **Sen (Telefon / Tarayıcı)** | Yönetmen / Ürün Sahibi — ne istediğini tarif eder, test edersin | Ücretsiz |
 | **Yapay Zeka (AI)** | Yazılımcı — dosyaları okur, kodu yazar, hataları çözer | Kullandığın AI planına göre |
 | **Cloudflare Workers (Remote MCP)** | 7/24 çalışan özgür bulut köprüsü — PC kapalıyken bile AI'ı GitHub'a ve diğer API'lere bağlar | **0 TL** (Günlük 100 bin istek ücretsiz) |
-| **GitHub Repos** | Merkez kod deposu — mobil uygulama, web sitesi ve Obsidian YZ Beyin notları burada durur | **0 TL** (Sınırsız private/public repo) |
+| **GitHub Repos** | Merkez kod deposu — hem mobil uygulama hem web sitesi burada durur | **0 TL** (Sınırsız private/public repo) |
 | **GitHub Actions + Releases** | Mobil fabrika — Flutter kodunu APK'ya çevirir ve dosya başı 2 GB'a kadar ücretsiz dağıtır | **0 TL** |
 | **Cloudflare Pages** | Web fabrikası & Hosting — Astro/React/HTML siteni otomatik derler, sınırsız trafikle yayar | **0 TL** (Sadece istersen yıllık domain ücreti) |
 
@@ -125,9 +125,6 @@ Tek cümlede *"bana devasa bir platform yap"* demek yerine **küçük, net ve ad
 
 * **Mobil uygulamada:** AI ayrı branch'te yazar → PR açar → kontrol edip Merge ettiğinde yeni APK derlenir.
 * **Web sitesinde (Cloudflare Pages):** AI ayrı branch'te yazar → Cloudflare o branch için **otomatik önizleme linki** üretir → önce canlı linkten tasarımına bakarsın, beğenirsen Merge edip ana siteye alırsın!
-
-### Adım 7: 7/24 Obsidian + GitHub YZ Beyin (Orkestratör)
-Tüm projelerinin ortak hafızasını, görevlerini ve mimari kararlarını **PC + Android Telefon + Yapay Zeka** arasında 0 TL maliyetle senkronlamak için **[Obsidian + GitHub YZ Beyin Rehberi](docs/obsidian-yz-beyin-rehberi.md)** adımlarını uygula.
 
 ---
 
