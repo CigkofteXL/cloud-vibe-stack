@@ -8,7 +8,7 @@
 
 > **Write zero manual code, skip heavy local SDK setups, and pay $0 in server bills**—combine AI, **your own Cloudflare Workers Remote MCP server**, **GitHub Actions**, and **Cloudflare Pages** to build, compile, and ship **Android apps (`.apk`), live websites, and a 24/7 Obsidian AI Brain** straight from your phone or browser.
 
-**Cloud Vibe Stack** is a complete guide and starter kit for a **24/7 online cloud vibe-coding ecosystem** (like an always-online Claude Code workflow) that takes you from idea to installed Android APK, live website, and synced Obsidian AI memory at **$0/month server cost**.
+**Cloud Vibe Stack** is a complete guide and starter kit for a **24/7 online cloud vibe-coding ecosystem** (like an always-online Claude Code workflow) that takes you from idea to installed Android APK, live website, synced Obsidian AI memory, and optional **safe local PC + KDE Connect MCP** at **$0/month server cost**.
 
 ---
 
@@ -25,12 +25,12 @@
 * ☁️ **[Cloudflare Workers Remote GitHub MCP Template (`templates/cloudflare-mcp-worker/`)](templates/cloudflare-mcp-worker/README.en.md)** — Zero-dependency Worker you can deploy in 5 minutes for a 24/7 Remote MCP.
 * 🤖 **[Android APK Cloud Build Workflow (`templates/build-apk.yml`)](templates/build-apk.yml)** — Compiles Flutter in the cloud and uploads a direct-download APK to GitHub Releases.
 * 🖤 **[Haduva AMOLED Obsidian Theme & `.gitignore` Template (`templates/obsidian-amoled-theme/`)](templates/obsidian-amoled-theme/haduva-amoled.css)** — Eye-friendly `#000000` AMOLED CSS snippet and PC/Mobile conflict-free `.gitignore`.
-* 🖥️ **[Controlled Linux PC MCP Security & Installer Template (`templates/linux-pc-mcp/`)](templates/linux-pc-mcp/README.md)** — Zero-dependency security layer, binary allowlist, `gio trash`, and `systemd --user` installer without raw shell access.
+* 💻 **[Safe Local PC & KDE Connect MCP Template (`templates/safe-local-pc-mcp/`)](templates/safe-local-pc-mcp/README.md)** — Zero-dependency Node.js local MCP server with `gio trash`, KDE Connect, and Hard-Deny protection.
 
 ### 📖 Deep-Dive Guides
 * ☁️ **[Deploying GitHub MCP on Cloudflare Workers & Building Custom MCPs (`docs/en/cloudflare-mcp-setup.md`)](docs/en/cloudflare-mcp-setup.md)**
 * 🧠 **[24/7 Obsidian + GitHub AI Brain (Orchestrator) & Android GitSync Guide (`docs/en/obsidian-ai-brain-guide.md`)](docs/en/obsidian-ai-brain-guide.md)** — Sync PC + Android + AI without Syncthing via OpenSSH/`gh` and AMOLED theme.
-* 🖥️ **[Controlled Local PC MCP & KDE Connect Guide (`docs/en/controlled-pc-mcp-guide.md`)](docs/en/controlled-pc-mcp-guide.md)** — Allowlisted local desktop tools, Cloudflare Tunnel, and KDE Connect phone integration.
+* 💻 **[Safe Local PC Access & KDE Connect MCP Guide (`docs/en/safe-local-pc-mcp-and-kde-connect.md`)](docs/en/safe-local-pc-mcp-and-kde-connect.md)** — Controlled PC & phone automation via Cloudflare Tunnel + allowlisted tools without raw shell access.
 * 🌐 **[Full Cloud Ecosystem & $0 Hosting Tactics (`docs/en/ecosystem-and-hosting-tactics.md`)](docs/en/ecosystem-and-hosting-tactics.md)**
 * 🔐 **[Android Fixed Keystore Guide (`docs/en/android-keystore-guide.md`)](docs/en/android-keystore-guide.md)** — Update your app without wiping user data.
 * 🗂️ **[The Project Memory (`ARCHITECTURE.md`) Tactic (`docs/en/project-memory-tactic.md`)](docs/en/project-memory-tactic.md)** — Prevent AI amnesia and infinite loops.
@@ -53,7 +53,7 @@ With the right cloud stack today, you can ship real, daily-driver Android apps a
 
 * **Reliability Issues in Pre-built Store MCPs:** In real-world use, pre-built store GitHub MCPs can hit version-conflict errors when updating files, return bloated or awkward tool responses, or drop connections mid-workflow.
 * **Plain-Text Simplicity & Full Freedom:** With your own Cloudflare Worker MCP, the AI reads and writes pure **plain UTF-8 text**. Technical GitHub API requirements like Base64 encoding and fetching the current file's version hash (SHA) happen automatically in the background. You also expose only the 7–8 clean tools you actually use instead of 40+ noisy schemas—keeping the AI faster and sharper.
-* **Not Limited to GitHub:** Once you learn this Worker pattern, you can build **any custom MCP you want**—Discord/Telegram release bots, your own REST API tools, Cloudflare DNS/Pages managers, or a persistent KV/D1 cloud notepad.
+* **Not Limited to GitHub:** Once you learn this Worker pattern, you can build **any custom MCP you want**—Discord/Telegram release bots, your own REST API tools, Cloudflare DNS/Pages managers, or a safe allowlisted Local PC MCP server.
 
 > 👉 Deploy your own Remote MCP in 5 minutes: **[Cloudflare MCP Setup](docs/en/cloudflare-mcp-setup.md)** & **[Starter Worker Template](templates/cloudflare-mcp-worker/README.en.md)**
 
@@ -128,9 +128,11 @@ Avoid one-line mega-prompts like *"build me Instagram."* Work in **small, clear 
 * **Mobile apps:** AI codes on a feature branch → opens a PR → merge triggers a new APK build.
 * **Websites (Cloudflare Pages):** AI codes on a feature branch → Cloudflare automatically generates a **live preview URL** → inspect the live design before merging into `main`.
 
-### Step 7: 24/7 Obsidian + GitHub AI Brain & Controlled PC Access
-* Keep shared project memory, tasks, and architecture decisions synced across **PC + Android Phone + AI** at $0 cost with the **[Obsidian + GitHub AI Brain Guide](docs/en/obsidian-ai-brain-guide.md)**.
-* Want safe local desktop access and **KDE Connect** phone pushes while your PC is on? Check out the **[Controlled Local PC MCP Guide](docs/en/controlled-pc-mcp-guide.md)**.
+### Step 7: 24/7 Obsidian + GitHub AI Brain (Orchestrator)
+Keep shared project memory, tasks, and architecture decisions synced across **PC + Android Phone + AI** at $0 cost by following the **[Obsidian + GitHub AI Brain Guide](docs/en/obsidian-ai-brain-guide.md)**.
+
+### Step 8 (Optional): Safe Local PC & KDE Connect MCP
+Want controlled AI access to local files or instant phone file/link sharing via KDE Connect when your PC is on? Follow the **[Safe Local PC & KDE Connect MCP Guide](docs/en/safe-local-pc-mcp-and-kde-connect.md)**.
 
 ---
 
