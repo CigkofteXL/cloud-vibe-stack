@@ -8,7 +8,7 @@
 
 > **Hiç kod yazmadan, bilgisayar başında saatlerce kurulumla uğraşmadan ve sunucu kiralamadan**; sadece Yapay Zeka (AI), **kendi Cloudflare Workers Remote MCP sunucun**, **GitHub Actions** ve **Cloudflare Pages** birleşimiyle kendi **mobil uygulamanı + web siteni + 7/24 Obsidian YZ beynini** baştan sona inşa edip canlıya alabilirsin.
 
-**Cloud Vibe Stack**; bir nevi **7/24 online Claude Code** ve **bulut vibe coding ekosistemi** mantığıyla, 0 satır kod yazarak hem Android uygulaması (`.apk`) hem de tanıtım/ürün web sitesi geliştirme, derleme, **0 TL sunucu maliyetiyle** hostlama ve **Obsidian + GitHub ile ortak yapay zeka hafızası** kurma sürecini adım adım anlatan eksiksiz bir Türkçe rehber ve başlangıç kitidir.
+**Cloud Vibe Stack**; bir nevi **7/24 online Claude Code** ve **bulut vibe coding ekosistemi** mantığıyla, 0 satır kod yazarak hem Android uygulaması (`.apk`) hem de tanıtım/ürün web sitesi geliştirme, derleme, **0 TL sunucu maliyetiyle** hostlama, **Obsidian + GitHub ile ortak yapay zeka hafızası** kurma ve istenirse **kontrollü yerel PC / KDE Connect MCP** bağlama sürecini adım adım anlatan eksiksiz bir Türkçe rehber ve başlangıç kitidir.
 
 ---
 
@@ -25,12 +25,12 @@
 * ☁️ **[Hazır Cloudflare Workers Remote GitHub MCP Şablonu (`templates/cloudflare-mcp-worker/`)](templates/cloudflare-mcp-worker/README.md)** — Sıfır bağımlılıkla 5 dakikada kendi 7/24 MCP sunucunu kur.
 * 🤖 **[Hazır Android APK Derleme Dosyası (`templates/build-apk.yml`)](templates/build-apk.yml)** — Flutter kodunu bulutta derleyip direkt Releases sayfasına APK olarak yükler.
 * 🖤 **[Haduva AMOLED Obsidian Teması & `.gitignore` Şablonu (`templates/obsidian-amoled-theme/`)](templates/obsidian-amoled-theme/haduva-amoled.css)** — Göz yormayan `#000000` AMOLED tema snippet'ı ve PC/Mobil çakışma önleyici `.gitignore`.
-* 🖥️ **[Kontrollü Linux PC MCP Güvenlik & Kurulum Şablonu (`templates/linux-pc-mcp/`)](templates/linux-pc-mcp/README.md)** — `bash -c` yetkisi vermeden, izinli ikili listesi, `gio trash` ve `systemd --user` ile güvenli yerel PC erişimi.
+* 💻 **[Güvenli Yerel PC & KDE Connect MCP Şablonu (`templates/safe-local-pc-mcp/`)](templates/safe-local-pc-mcp/README.md)** — Sıfır bağımlılıklı, `gio trash` + KDE Connect + Hard-Deny korumalı yerel Node.js MCP sunucusu.
 
 ### 📖 Detaylı Alt Rehberler
 * ☁️ **[Cloudflare Workers Remote MCP Kurulumu ve Kendi Farklı MCP'lerini Yazma (`docs/cloudflare-mcp-kurulumu.md`)](docs/cloudflare-mcp-kurulumu.md)**
 * 🧠 **[Obsidian + GitHub ile 7/24 YZ Beyin (Orkestratör) & Android GitSync Rehberi (`docs/obsidian-yz-beyin-rehberi.md`)](docs/obsidian-yz-beyin-rehberi.md)** — Syncthing olmadan PC + Telefon + AI senkronu, OpenSSH/`gh` kurulumu ve AMOLED tema.
-* 🖥️ **[Kontrollü PC MCP & KDE Connect Rehberi (`docs/kontrollu-pc-mcp-rehberi.md`)](docs/kontrollu-pc-mcp-rehberi.md)** — Rastgele terminal komutu yerine izinli şablon araçlar, Cloudflare Tunnel ve KDE Connect entegrasyonu.
+* 💻 **[Güvenli Yerel PC Erişimi & KDE Connect MCP Rehberi (`docs/guvenli-pc-mcp-ve-kde-connect.md`)](docs/guvenli-pc-mcp-ve-kde-connect.md)** — Rastgele terminal yetkisi vermeden Cloudflare Tunnel + izinli şablonlarla PC ve telefon kontrolü.
 * 🌐 **[Tam Ekosistem Kurulumu ve 0 TL Hosting Taktikleri (`docs/ekosistem-ve-hosting-taktikleri.md`)](docs/ekosistem-ve-hosting-taktikleri.md)**
 * 🔐 **[Android Sabit İmza (Keystore) Rehberi (`docs/android-keystore-rehberi.md`)](docs/android-keystore-rehberi.md)** — Güncellemede uygulama verilerin silinmesin.
 * 🗂️ **[Proje Hafızası (`MIMARI.md`) Taktiği (`docs/proje-hafizasi-takigi.md`)](docs/proje-hafizasi-takigi.md)** — AI unutmasın ve döngüye girmesin.
@@ -53,7 +53,7 @@ Bugün ise doğru bulut mimarisiyle **0 satır kod yazarak** çalışan, günlü
 
 * **Mağazadaki Hazır GitHub MCP'nin Sorunları:** Gemini'nin web mağazasındaki hazır GitHub MCP'si pratikte dosya güncellerken sürüm çakışmaları, kısıtlı veya hantal araç yanıtları ve beklenmedik bağlantı/yetki hataları çıkarabiliyor. Uzun bir projeyi sıfırdan kurarken yarı yolda takılmak bütün ritmi bozuyor.
 * **Bizim Yöntemimiz Çok Daha Özgür ve Sade:** Kendi Cloudflare Worker MCP'ni kurduğunda kontrol tamamen sende olur. Yapay zeka her şeyi doğrudan **düz metin (UTF-8)** olarak okuyup yazar; GitHub API'sinin arka planda istediği Base64 dönüşümü veya dosya sürüm kimliği (SHA) gibi teknik detayları Worker otomatik halleder. Ayrıca AI'ın kafasını karıştıran gereksiz 40 araç yerine sadece kullandığın 7-8 temiz aracı koyarsın; hem daha hızlı hem daha kararlı çalışır.
-* **Sadece GitHub ile Sınırlı Değilsin:** Bu mantığı bir kez kavradığında kendi ihtiyacına göre **bambaşka MCP'ler** de oluşturabilirsin — Discord/Telegram duyuru botu MCP'si, kendi özel API'n için MCP, Cloudflare KV/D1 bulut not defteri MCP'si veya kendi siteni yöneten özel araçlar gibi.
+* **Sadece GitHub ile Sınırlı Değilsin:** Bu mantığı bir kez kavradığında kendi ihtiyacına göre **bambaşka MCP'ler** de oluşturabilirsin — Discord/Telegram duyuru botu MCP'si, kendi özel API'n için MCP, Cloudflare KV/D1 bulut not defteri MCP'si veya kendi bilgisayarına güvenli/kontrollü erişim sağlayan yerel PC MCP'si gibi.
 
 > 👉 5 dakikada kendi Remote MCP'ni ayağa kaldırmak için: **[Cloudflare MCP Kurulumu](docs/cloudflare-mcp-kurulumu.md)** ve **[Hazır Worker Şablonu](templates/cloudflare-mcp-worker/README.md)**
 
@@ -128,9 +128,11 @@ Tek cümlede *"bana devasa bir platform yap"* demek yerine **küçük, net ve ad
 * **Mobil uygulamada:** AI ayrı branch'te yazar → PR açar → kontrol edip Merge ettiğinde yeni APK derlenir.
 * **Web sitesinde (Cloudflare Pages):** AI ayrı branch'te yazar → Cloudflare o branch için **otomatik önizleme linki** üretir → önce canlı linkten tasarımına bakarsın, beğenirsen Merge edip ana siteye alırsın!
 
-### Adım 7: 7/24 Obsidian + GitHub YZ Beyin & Kontrollü PC Erişimi
-* Tüm projelerinin ortak hafızasını, görevlerini ve mimari kararlarını **PC + Android Telefon + Yapay Zeka** arasında 0 TL maliyetle senkronlamak için **[Obsidian + GitHub YZ Beyin Rehberi](docs/obsidian-yz-beyin-rehberi.md)** adımlarını uygula.
-* Bilgisayarın açıkken güvenli dosya yönetimi, sistem özeti ve **KDE Connect** ile telefona dosya/bildirim göndermek istersen **[Kontrollü PC MCP Rehberi](docs/kontrollu-pc-mcp-rehberi.md)** sayfasına göz at.
+### Adım 7: 7/24 Obsidian + GitHub YZ Beyin (Orkestratör)
+Tüm projelerinin ortak hafızasını, görevlerini ve mimari kararlarını **PC + Android Telefon + Yapay Zeka** arasında 0 TL maliyetle senkronlamak için **[Obsidian + GitHub YZ Beyin Rehberi](docs/obsidian-yz-beyin-rehberi.md)** adımlarını uygula.
+
+### Adım 8 (Opsiyonel): Kontrollü Yerel PC & KDE Connect MCP
+Bilgisayarın açıkken yapay zekanın güvenli izinli şablonlarla yerel dosyalarını düzenlemesini veya KDE Connect ile telefonuna dosya/bildirim göndermesini istersen **[Güvenli Yerel PC & KDE Connect MCP Rehberi](docs/guvenli-pc-mcp-ve-kde-connect.md)** sayfasına göz at.
 
 ---
 
